@@ -8,9 +8,13 @@ This project implements an optimization-based automatic image colorization metho
 
 Main notebook containing the full implementation, experiments, visualizations, manual scribble input, and evaluation.
 
-### `Final_Project_cc151_cli122.docx`
+### `Initial_Proposal.docx`
 
-Project proposal/report document.
+Project initial proposal/report document.
+
+### `445 Final Projec cli122_cc151.pdf`
+
+Project Final proposal/report document.
 
 ### `data/color/`
 
@@ -35,6 +39,15 @@ The colorization pipeline follows these steps:
 9. Save visual comparisons and metric results.
 
 The notebook also includes a coordinate-based manual scribble input function for user-guided color hints.
+
+## Improved Affinity Weighting
+
+This part compares two affinity weighting methods:
+
+- **Baseline uniform weighting:** each neighboring pixel receives the same weight.
+- **Improved Gaussian weighting:** neighboring pixels with more similar grayscale intensity receive stronger weights.
+
+This comparison tests whether grayscale-aware affinity weighting improves color propagation. The notebook runs both methods on the same images and color hints, then compares the results using PSNR, SSIM, and visual comparison figures.
 
 ## Requirements
 
@@ -83,6 +96,8 @@ The notebook will:
 - Save result images to `results/`
 - Save quantitative metrics to `results/metrics_colorization_128.csv`
 - Save the metric trend plot to `results/metric_trends_128.png`
+- Save the affinity comparison table to `results/affinity_comparison.csv`
+- Save comparison figures as `results/week4_affinity_comparison_*.png`
 
 ## Manual Scribble Input
 
@@ -123,9 +138,9 @@ The main outputs are:
 - Manual scribble colorization result
 - PSNR and SSIM metric table
 - PSNR/SSIM trend plot across scribble ratios
+- Baseline-vs-improved affinity comparison figures
+- Affinity comparison CSV file
 
 ## Notes
 
 Images are resized to `128x128` because solving the sparse linear system at higher resolutions is computationally expensive. This keeps the experiments practical while still demonstrating the color propagation behavior.
-
-The `src/` folder and older notebook files are not required for the final version. The main implementation is contained in `Final.ipynb`.
